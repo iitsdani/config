@@ -28,7 +28,7 @@
     },
     "datadog": {
       "type": "remote",
-      "url": "https://mcp.datadoghq.eu/api/unstable/mcp-server/mcp"
+      "url": "https://mcp.datadoghq.eu/v1/mcp?toolsets=core,alerting"
     },
     "github": {
       "type": "remote",

@@ -36,5 +36,6 @@ in
     nodejs
     pnpm
     jdk25
+    kubelogin-oidc
   ];
 }
