@@ -384,7 +384,10 @@ in
           };
           filesystem_watchers = {
             enable = true;
-            ignore_dirs = [ "/node_modules" ];
+            ignore_dirs = [
+              "/node_modules"
+              "^/nix/store/"
+            ];
           };
           filters = {
             custom = [ "^\\.git$" ];

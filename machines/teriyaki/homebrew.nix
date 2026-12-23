@@ -19,6 +19,7 @@
     ];
 
     casks = [
+      "caffeine"
       "dbeaver-community"
       "whatsapp"
       "stats"

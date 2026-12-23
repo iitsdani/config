@@ -32,6 +32,7 @@ darwin.lib.darwinSystem {
       home-manager.users.ar3s3ru = {
         imports = [
           ../../modules/home/opencode
+          ./opencode.nix
           ./user-ar3s3ru.nix
         ];
 

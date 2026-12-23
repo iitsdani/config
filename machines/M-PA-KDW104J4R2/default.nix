@@ -35,6 +35,7 @@ darwin.lib.darwinSystem {
       home-manager.users."danilo.cianfrone" = {
         imports = [
           ../../modules/home/opencode
+          ./opencode.nix
           ./user-danilocianfrone.nix
         ];
 
