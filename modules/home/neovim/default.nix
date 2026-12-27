@@ -159,47 +159,23 @@ in
 
       {
         mode = [ "n" "x" ];
-        key = "<leader>oa";
-        action.__raw = ''function() require("opencode").ask("@this: ", { submit = true }) end'';
-        options.desc = "Ask opencode";
-      }
-      {
-        mode = [ "n" "x" ];
-        key = "<leader>os";
-        action.__raw = ''function() require("opencode").select() end'';
-        options.desc = "Opencode select action";
-      }
-      {
-        mode = "n";
-        key = "<leader>ot";
-        action.__raw = ''function() require("opencode").toggle() end'';
-        options.desc = "Toggle opencode";
-      }
-      {
-        mode = "n";
-        key = "<leader>op";
-        action.__raw = ''function() require("opencode").command("session.half.page.up") end'';
-        options.desc = "Opencode scroll up";
-      }
-      {
-        mode = "n";
-        key = "<leader>on";
-        action.__raw = ''function() require("opencode").command("session.half.page.down") end'';
-        options.desc = "Opencode scroll down";
-      }
-      {
-        mode = [ "n" "x" ];
         key = "go";
-        action.__raw = ''function() return require("opencode").operator("@this ") end'';
+        action.__raw = ''function() return require("opencode").operator() end'';
         options.desc = "Send range to opencode";
         options.expr = true;
       }
       {
         mode = "n";
         key = "goo";
-        action.__raw = ''function() return require("opencode").operator("@this ") .. "_" end'';
+        action.__raw = ''function() return require("opencode").operator() .. "_" end'';
         options.desc = "Send line to opencode";
         options.expr = true;
+      }
+      {
+        mode = "n";
+        key = "gof";
+        action.__raw = ''function() local path = vim.api.nvim_buf_get_name(0); if path ~= "" then require("opencode").mention(path) end end'';
+        options.desc = "Send file to opencode";
       }
 
       # markdown-preview.nvim
@@ -356,16 +332,22 @@ in
       }
     ];
 
-    userCommands = {
-      OpencodeAsk.command.__raw = ''function() require("opencode").ask("@this: ", { submit = true }) end'';
-      OpencodeSelect.command.__raw = ''function() require("opencode").select() end'';
-      OpencodeToggle.command.__raw = ''function() require("opencode").toggle() end'';
-    };
-
     dependencies.opencode.package = pkgs.llm-agents.opencode;
 
     plugins = {
-      opencode.enable = true;
+      opencode = {
+        enable = true;
+        package = pkgs.vimPlugins.opencode-nvim.overrideAttrs (_: {
+          name = "vimplugin-opencode.nvim-unstable-2026-12-27";
+          version = "unstable-2026-12-27";
+          src = pkgs.fetchFromGitHub {
+            owner = "nickjvandyke";
+            repo = "opencode.nvim";
+            rev = "b5686d5b01756f6c8eccd250ad8496adf55f8c85";
+            hash = "sha256-/864Wksm/gYqGsqFeIzkJgI44R0kMvJmJWqHAe5CjL0=";
+          };
+        });
+      };
       web-devicons.enable = true;
       lualine.enable = true;
       gitsigns.enable = true;
